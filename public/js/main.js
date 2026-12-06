@@ -277,14 +277,14 @@
 
   gsap.timeline()
     .to(counter, {
-      v: 100, duration: reduce ? 0.2 : 0.9, ease: "power2.out",
+      v: 100, duration: reduce ? 0.1 : 0.5, ease: "power2.out",
       onUpdate: () => (countEl.textContent = Math.round(counter.v)),
     })
     .to(".loader__sigil, .loader__count", { opacity: 0, scale: 0.85, duration: 0.3, ease: "power2.in" })
     .to(".loader__curtain", { scaleY: 1, duration: 0.4, ease: "power4.inOut" }, "<0.05")
     .set(".loader", { background: "transparent" })
-    .to(".loader__curtain--top", { yPercent: -100, duration: 0.7, ease: "power4.inOut" })
-    .to(".loader__curtain--bot", { yPercent: 100, duration: 0.7, ease: "power4.inOut" }, "<")
+    .to(".loader__curtain--top", { yPercent: -100, duration: 0.55, ease: "power4.inOut" })
+    .to(".loader__curtain--bot", { yPercent: 100, duration: 0.55, ease: "power4.inOut" }, "<")
     .add(() => intro.play(), "<0.2")
     .add(() => { $("#loader").remove(); document.body.classList.remove("is-loading"); ScrollTrigger.refresh(); });
 

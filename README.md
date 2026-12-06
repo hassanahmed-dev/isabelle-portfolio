@@ -7,4 +7,4 @@ Stack: plain HTML/CSS/JS + GSAP (ScrollTrigger) + Lenis smooth scroll + canvas p
 No build step — deploys as a static site on Vercel.
 
 - Add artwork: see `assets/work/README.md`
-- Local preview: `npx serve .`
+- Site files live in `public/`. Local preview: `npx serve public`
