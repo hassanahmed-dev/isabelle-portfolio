@@ -207,7 +207,7 @@
   };
   const loopLove = () => { clearInterval(lt); lt = setInterval(() => showLove((li + 1) % items.length), 5000); };
   dots.forEach((d, i) => d.addEventListener("click", () => { showLove(i); loopLove(); }));
-  loopLove();
+  if (items.length) loopLove();
 
   /* ---------- FAQ: one open at a time ---------- */
   $$(".faq__item").forEach((d) => d.addEventListener("toggle", () => {
@@ -220,7 +220,8 @@
   $$(".card").forEach((c) => c.addEventListener("click", () => {
     if (dragged) return;
     lbMedia.innerHTML = "";
-    lbMedia.appendChild($(".card__media", c).cloneNode(true));
+    const im = $("img", c);
+    if (im) { const big = im.cloneNode(); big.loading = "eager"; lbMedia.appendChild(big); }
     lbCap.textContent = $("h3", c).textContent;
     lb.classList.add("is-open");
     lenis && lenis.stop();
@@ -293,7 +294,7 @@
   intro
     .from(".nav > *", { y: -40, opacity: 0, stagger: 0.08, duration: 0.9, ease: "power3.out" })
     .from(".hero__title .split", { yPercent: 115, rotate: 4, duration: 1.3, stagger: 0.12, ease: "power4.out" }, 0)
-    .from(".hero__frame", { clipPath: "inset(100% 0 0 0 round 240px 240px 24px 24px)", duration: 1.6, ease: "power4.inOut" }, 0)
+    .from(".hero__frame", { clipPath: "inset(100% 0 0 0 round 28px)", duration: 1.6, ease: "power4.inOut" }, 0)
     .from(".hero__frame img, .silhouette", { scale: 1.35, duration: 2, ease: "power3.out" }, 0.2)
     .from(".hero__tag", { scale: 0, opacity: 0, stagger: 0.15, duration: 0.8, ease: "back.out(2)" }, 0.9)
     .from(".hero__orbit", { scale: 0.6, opacity: 0, rotate: -60, duration: 2, ease: "power3.out" }, 0)
