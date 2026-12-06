@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isabelle — Character Designer & Illustrator</title>
+  <meta name="description" content="Isabelle — anime character designer, fursona & anthro artist, VTuber model and reference sheet illustrator. Original characters brought to life." />
+  <meta name="theme-color" content="#0a0612" />
+  <meta property="og:title" content="Isabelle — Character Designer & Illustrator" />
+  <meta property="og:description" content="Anime OCs, fursonas, VTuber models and reference sheets." />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="loader" id="loader">
+    <div class="loader__sigil">
+      <svg viewBox="0 0 200 200" class="loader__ring">
+        <circle cx="100" cy="100" r="90" />
+        <circle cx="100" cy="100" r="74" class="dash" />
+        <path d="M100 18 L112 100 L100 182 L88 100 Z" />
+        <path d="M18 100 L100 88 L182 100 L100 112 Z" />
+      </svg>
+      <span class="loader__name">Isabelle</span>
+    </div>
+    <div class="loader__count"><span id="loaderCount">0</span>%</div>
+    <div class="loader__curtain loader__curtain--top"></div>
+    <div class="loader__curtain loader__curtain--bot"></div>
+  </div>
+
+  <!-- ============ CURSOR ============ -->
+  <div class="cursor" id="cursor"><span class="cursor__label" id="cursorLabel"></span></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- ============ AMBIENT LAYERS ============ -->
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora__blob a1"></span>
+    <span class="aurora__blob a2"></span>
+    <span class="aurora__blob a3"></span>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" data-cursor="Home">
+      <!-- Replace with logo: <img src="assets/img/logo.png" alt="Isabelle"> -->
+      <span class="nav__logo-mark">✦</span>
+      <span class="nav__logo-text">Isabelle</span>
+    </a>
+    <nav class="nav__links">
+      <a href="#about" class="nav__link"><span>About</span></a>
+      <a href="#work" class="nav__link"><span>Gallery</span></a>
+      <a href="#services" class="nav__link"><span>Services</span></a>
+      <a href="#process" class="nav__link"><span>Process</span></a>
+      <a href="#faq" class="nav__link"><span>FAQ</span></a>
+    </nav>
+    <a href="#contact" class="btn btn--ghost nav__cta magnetic"><span>Commissions open</span><i class="pulse"></i></a>
+    <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu">
+    <a href="#about">About</a>
+    <a href="#work">Gallery</a>
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__orbit" aria-hidden="true">
+        <svg viewBox="0 0 800 800">
+          <defs>
+            <linearGradient id="og" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c084fc" />
+              <stop offset="1" stop-color="#f0abfc" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <circle cx="400" cy="400" r="380" />
+          <circle cx="400" cy="400" r="300" class="dash" />
+          <circle cx="400" cy="400" r="220" />
+          <path id="circleText" d="M400,400 m-340,0 a340,340 0 1,1 680,0 a340,340 0 1,1 -680,0" fill="none" stroke="none" />
+          <text><textPath href="#circleText">✦ ORIGINAL CHARACTERS ✦ FURSONAS ✦ VTUBER MODELS ✦ REFERENCE SHEETS ✦ ANIME ILLUSTRATION ✦ CHARACTER DESIGN </textPath></text>
+        </svg>
+      </div>
+
+      <div class="hero__art" data-depth="0.25">
+        <!-- Hero character art. Drop your image at assets/work/hero.png -->
+        <div class="hero__frame">
+          <img src="assets/work/hero.png" alt="Isabelle featured character art" class="hero__img" onerror="this.remove()" />
+          <div class="hero__placeholder">
+            <svg viewBox="0 0 300 400" class="silhouette">
+              <defs>
+                <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#e9d5ff" />
+                  <stop offset=".55" stop-color="#a855f7" />
+                  <stop offset="1" stop-color="#3b0764" />
+                </linearGradient>
+                <radialGradient id="glow" cx=".5" cy=".75" r=".5">
+                  <stop offset="0" stop-color="#f5d0fe" stop-opacity=".9" />
+                  <stop offset="1" stop-color="#a855f7" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="150" cy="300" rx="120" ry="80" fill="url(#glow)" />
+              <!-- ears -->
+              <path d="M98 92 L84 30 L128 72 Z" fill="url(#sg)" />
+              <path d="M202 92 L216 30 L172 72 Z" fill="url(#sg)" />
+              <!-- head + hair -->
+              <path d="M150 58 C 205 58 225 110 215 160 C 240 230 230 300 250 380 L 50 380 C 70 300 60 230 85 160 C 75 110 95 58 150 58 Z" fill="url(#sg)" opacity=".95" />
+              <!-- face -->
+              <ellipse cx="150" cy="135" rx="42" ry="50" fill="#1a0b2e" />
+              <path d="M128 132 q8 -8 16 0" stroke="#f0abfc" stroke-width="3" fill="none" stroke-linecap="round" />
+              <path d="M156 132 q8 -8 16 0" stroke="#f0abfc" stroke-width="3" fill="none" stroke-linecap="round" />
+              <!-- crown -->
+              <path d="M112 66 L122 44 L134 62 L150 36 L166 62 L178 44 L188 66 Z" fill="#f0abfc" opacity=".85" />
+              <!-- hands glow -->
+              <circle cx="150" cy="300" r="18" fill="#fae8ff" />
+            </svg>
+            
+          </div>
+          <div class="hero__shine"></div>
+        </div>
+        <div class="hero__tag hero__tag--1 float"><b>OC</b> Design</div>
+        <div class="hero__tag hero__tag--2 float"><b>Fursona</b> Art</div>
+        <div class="hero__tag hero__tag--3 float"><b>VTuber</b> Models</div>
+      </div>
+
+      <div class="hero__content">
+        <p class="eyebrow reveal-up"><span class="line"></span>Character Designer &amp; Illustrator</p>
+        <h1 class="hero__title">
+          <span class="split-line"><span class="split">Dreams</span></span>
+          <span class="split-line"><span class="split italic">given</span> <span class="split grad">form</span></span>
+        </h1>
+        <p class="hero__sub reveal-up">I'm <strong>Isabelle</strong> — I design original anime characters, fursonas &amp; anthro creatures, VTuber models and turnaround reference sheets. Every fold of fur, every strand of hair, every glow of magic — drawn to make your character <em>feel alive</em>.</p>
+        <div class="hero__actions reveal-up">
+          <a href="#work" class="btn btn--primary magnetic" data-cursor="View"><span>Explore Gallery</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" /></svg></a>
+          <a href="#services" class="btn btn--ghost magnetic"><span>Commission Info</span></a>
+        </div>
+        <div class="hero__stats reveal-up">
+          <div><b class="count" data-to="350">0</b><span>+ Characters</span></div>
+          <div><b class="count" data-to="120">0</b><span>+ Fursonas</span></div>
+          <div><b class="count" data-to="40">0</b><span>+ VTuber Models</span></div>
+        </div>
+      </div>
+
+      <a href="#about" class="hero__scroll" aria-label="Scroll down"><span>Scroll</span><i></i></a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Character Design</span><i>✦</i><span>Fursona Art</span><i>✦</i><span>Anthro Creatures</span><i>✦</i><span>VTuber Models</span><i>✦</i><span>Reference Sheets</span><i>✦</i><span>Chibi &amp; Emotes</span><i>✦</i><span>Adoptables</span><i>✦</i>
+        <span>Character Design</span><i>✦</i><span>Fursona Art</span><i>✦</i><span>Anthro Creatures</span><i>✦</i><span>VTuber Models</span><i>✦</i><span>Reference Sheets</span><i>✦</i><span>Chibi &amp; Emotes</span><i>✦</i><span>Adoptables</span><i>✦</i>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about section" id="about">
+      <div class="section__head">
+        <span class="section__num">01</span>
+        <p class="eyebrow"><span class="line"></span>About the artist</p>
+      </div>
+      <div class="about__grid">
+        <div class="about__portrait tilt" data-cursor="Hi!">
+          <div class="about__portrait-inner">
+            <img src="assets/work/about.png" alt="Isabelle portrait" onerror="this.remove()" />
+            <div class="about__avatar">
+              <span class="about__glyph">I</span>
+            </div>
+          </div>
+          <div class="about__badge">
+            <svg viewBox="0 0 120 120"><path id="bp" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" fill="none" /><text><textPath href="#bp">✦ DIGITAL ARTIST ✦ SINCE 2018 </textPath></text></svg>
+            <span>✦</span>
+          </div>
+        </div>
+        <div class="about__text">
+          <h2 class="title"><span class="split-words">Where anime meets</span> <span class="split-words grad">the wild &amp; the magical.</span></h2>
+          <p class="reveal-up">I'm a digital artist specialising in <strong>character design</strong> — the craft of inventing a character from nothing: their silhouette, colour palette, outfit, expressions and personality. My heart lives in two worlds: <strong>anime-style humans &amp; magical girls</strong>, and <strong>furry / anthro characters</strong> — wolves, foxes, dragons, cats and every creature in between.</p>
+          <p class="reveal-up">Clients come to me for personal OCs, fursona reference sheets, Twitch &amp; VTuber avatars, game and story characters, and premium adoptables. Each piece is painted with soft, glowing light and dense, hand-rendered fur texture — the signature dark-fantasy look you see across this site.</p>
+          <div class="about__skills reveal-up">
+            <span>Clip Studio Paint</span><span>Procreate</span><span>Photoshop</span><span>Live2D</span><span>Fur Rendering</span><span>Lineart</span><span>Cel &amp; Soft Shading</span><span>Colour Theory</span>
+          </div>
+          <a href="#work" class="link-arrow reveal-up">See the work <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" /></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY (horizontal scroll) ============ -->
+    <section class="work" id="work">
+      <div class="work__pin">
+        <div class="work__intro">
+          <div class="section__head">
+            <span class="section__num">02</span>
+            <p class="eyebrow"><span class="line"></span>Selected work</p>
+          </div>
+          <h2 class="title"><span class="split-words">The</span> <span class="split-words grad">Gallery</span></h2>
+          <p class="work__hint">Drag, scroll or swipe through the collection →</p>
+          <div class="filters" id="filters">
+            <button class="filter is-active" data-filter="all">All</button>
+            <button class="filter" data-filter="oc">Anime OC</button>
+            <button class="filter" data-filter="fursona">Fursona</button>
+            <button class="filter" data-filter="vtuber">VTuber</button>
+            <button class="filter" data-filter="ref">Ref Sheet</button>
+          </div>
+        </div>
+        <div class="work__track" id="workTrack">
+          <!-- Each card: drop an image at the src path; the gradient placeholder shows until then -->
+          <article class="card" data-cat="oc" data-cursor="Open">
+            <div class="card__media" style="--h1:276;--h2:320"><img src="assets/work/art-01.png" alt="" loading="lazy" onerror="this.remove()" /><span class="card__ph">✦</span></div>
+            <div class="card__meta"><span>Anime OC</span><h3>Lunaria, the Moth Queen</h3></div>
+          </article>
+          <article class="card card--tall" data-cat="fursona" data-cursor="Open">
+            <div class="card__media" style="--h1:300;--h2:250"><img src="assets/work/art-02.png" alt="" loading="lazy" onerror="this.remove()" /><span class="card__ph">❀</span></div>
+            <div class="card__meta"><span>Fursona</span><h3>Nyx — Arctic Wolf</h3></div>
+          </article>
+          <article class="card" data-cat="vtuber" data-cursor="Open">
+            <div class="card__media" style="--h1:260;--h2:330"><img src="assets/work/art-03.png" alt="" loading="lazy" onerror="this.remove()" /><span class="card__ph">✧</span></div>
+            <div class="card__meta"><span>VTuber Model</span><h3>Seraphine Live2D</h3></div>
+          </article>
+          <article class="card card--tall" data-cat="ref" data-cursor="Open">
+            <div class="card__media" style="--h1:290;--h2:270"><img src="assets/work/art-04.png" alt="" loading="lazy" onerror="this.remove()" /><span class="card__ph">✦</span></div>
+            <div class="card__meta"><span>Reference Sheet</span><h3>Kitsune Turnaround</h3></div>
+          </article>
+          <article class="card" data-cat="fursona" data-cursor="Open">
+            <div class="card__media" style="--h1:310;--h2:280"><img src="assets/work/art-05.png" alt="" loading="lazy" onerror="this.remove()" /><span class="card__ph">❀</span></div>
+            <div class="card__meta"><span>Fursona</span><h3>Velvet — Shadow Fox</h3></div>
+          </article>
+          <article class="card card--tall" data-cat="oc" data-cursor="Open">
+            <div class="card__media" style="--h1:270;--h2:315"><img src="assets/work/art-06.png" alt="" loading="lazy" onerror="this.remove()" /><span class="card__ph">✧</span></div>
+            <div class="card__meta"><span>Anime OC</span><h3>Eclipse Sorceress</h3></div>
+          </article>
+          <article class="card" data-cat="vtuber" data-cursor="Open">
+            <div class="card__media" style="--h1:285;--h2:335"><img src="assets/work/art-07.png" alt="" loading="lazy" onerror="this.remove()" /><span class="card__ph">✦</span></div>
+            <div class="card__meta"><span>VTuber Model</span><h3>Mochi Catgirl</h3></div>
+          </article>
+          <article class="card card--tall" data-cat="ref" data-cursor="Open">
+            <div class="card__media" style="--h1:295;--h2:255"><img src="assets/work/art-08.png" alt="" loading="lazy" onerror="this.remove()" /><span class="card__ph">❀</span></div>
+            <div class="card__meta"><span>Reference Sheet</span><h3>Dragonkin Full Ref</h3></div>
+          </article>
+          <div class="work__end">
+            <p>More creatures are being summoned…</p>
+            <a href="#contact" class="btn btn--primary magnetic"><span>Commission yours</span></a>
+          </div>
+        </div>
+        <div class="work__progress"><span id="workProgress"></span></div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="services section" id="services">
+      <div class="section__head">
+        <span class="section__num">03</span>
+        <p class="eyebrow"><span class="line"></span>What I create</p>
+      </div>
+      <h2 class="title center"><span class="split-words">Commission</span> <span class="split-words grad">Menu</span></h2>
+      <p class="lead center reveal-up">Pick a spell. Every commission includes a sketch approval stage, two rounds of revisions and a high-resolution file for personal use.</p>
+
+      <div class="services__grid">
+        <article class="svc tilt">
+          <div class="svc__glow"></div>
+          <div class="svc__icon">
+            <svg viewBox="0 0 48 48"><path d="M24 4l5 13 14 1-11 9 4 14-12-8-12 8 4-14L5 18l14-1z" /></svg>
+          </div>
+          <h3>Anime OC Design</h3>
+          <p>A brand-new original character from your idea — personality, outfit, colour palette and a polished full illustration.</p>
+          <ul><li>Concept sketches ×3</li><li>Final colour render</li><li>Palette &amp; notes</li></ul>
+          <div class="svc__price"><span>from</span><b>$80</b></div>
+        </article>
+        <article class="svc svc--feature tilt">
+          <div class="svc__glow"></div>
+          <span class="svc__ribbon">Most loved</span>
+          <div class="svc__icon">
+            <svg viewBox="0 0 48 48"><path d="M10 20 L6 6 L18 14 M38 20 L42 6 L30 14 M8 22 C8 36 16 44 24 44 C32 44 40 36 40 22 C40 14 32 10 24 10 C16 10 8 14 8 22 Z M18 26 v2 M30 26 v2 M21 34 q3 3 6 0" /></svg>
+          </div>
+          <h3>Fursona / Anthro</h3>
+          <p>Your animal self, brought to life with soft hand-painted fur, expressive eyes and markings designed around your vibe.</p>
+          <ul><li>Any species or hybrid</li><li>Detailed fur rendering</li><li>Headshot → full body</li></ul>
+          <div class="svc__price"><span>from</span><b>$60</b></div>
+        </article>
+        <article class="svc tilt">
+          <div class="svc__glow"></div>
+          <div class="svc__icon">
+            <svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="26" rx="4" /><path d="M16 42h16 M24 34v8 M17 22 q7 6 14 0 M18 17v1 M30 17v1" /></svg>
+          </div>
+          <h3>VTuber Model</h3>
+          <p>Stream-ready anime or furry avatar, layered and separated for rigging in Live2D with expression toggles.</p>
+          <ul><li>Fully layered PSD</li><li>Expression sheet</li><li>Rigging available</li></ul>
+          <div class="svc__price"><span>from</span><b>$350</b></div>
+        </article>
+        <article class="svc tilt">
+          <div class="svc__glow"></div>
+          <div class="svc__icon">
+            <svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="3" /><path d="M18 6v36 M30 6v36 M6 30h36" /></svg>
+          </div>
+          <h3>Reference Sheet</h3>
+          <p>Front / back / side turnarounds, close-ups of markings, accessories and colour swatches — perfect for other artists.</p>
+          <ul><li>Turnaround views</li><li>Detail callouts</li><li>Colour swatches</li></ul>
+          <div class="svc__price"><span>from</span><b>$120</b></div>
+        </article>
+        <article class="svc tilt">
+          <div class="svc__glow"></div>
+          <div class="svc__icon">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="16" /><path d="M18 24v1 M30 24v1 M20 31 q4 4 8 0 M12 14 l-2 -8 l8 5 M36 14 l2 -8 l-8 5" /></svg>
+          </div>
+          <h3>Chibi &amp; Emotes</h3>
+          <p>Cute chibi versions and Twitch / Discord emote packs of your character, sized and exported for every platform.</p>
+          <ul><li>Emote sets of 3–10</li><li>Sub badges</li><li>Sticker-ready PNGs</li></ul>
+          <div class="svc__price"><span>from</span><b>$25</b></div>
+        </article>
+        <article class="svc tilt">
+          <div class="svc__glow"></div>
+          <div class="svc__icon">
+            <svg viewBox="0 0 48 48"><path d="M24 4 C30 14 40 16 40 28 C40 37 33 44 24 44 C15 44 8 37 8 28 C8 16 18 14 24 4 Z M24 22 l3 6 l-3 6 l-3 -6 z" /></svg>
+          </div>
+          <h3>Adoptables</h3>
+          <p>Limited one-of-a-kind character designs — anime and creature — ready to claim, rename and make your own.</p>
+          <ul><li>Unique, never resold</li><li>Full rights transfer</li><li>Drops announced first</li></ul>
+          <div class="svc__price"><span>from</span><b>$45</b></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SHOWCASE (big statement) ============ -->
+    <section class="statement">
+      <p class="statement__text" id="statementText">Every character carries a story. I find the glow inside it — the soft fur catching moonlight, the shimmer of a cursed crown, the quiet magic in a pair of open hands — and paint it until it breathes.</p>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="process section" id="process">
+      <div class="section__head">
+        <span class="section__num">04</span>
+        <p class="eyebrow"><span class="line"></span>How it works</p>
+      </div>
+      <h2 class="title"><span class="split-words">From whisper</span> <span class="split-words grad">to masterpiece</span></h2>
+      <div class="process__wrap">
+        <svg class="process__line" viewBox="0 0 10 1000" preserveAspectRatio="none"><path id="processPath" d="M5 0 V1000" /></svg>
+        <div class="step">
+          <span class="step__n">I</span>
+          <div class="step__body"><h3>The Summoning</h3><p>You share your idea, references, species, personality and mood. Moodboards and vibes are welcome — the more, the better.</p></div>
+        </div>
+        <div class="step">
+          <span class="step__n">II</span>
+          <div class="step__body"><h3>Sketch &amp; Silhouette</h3><p>I explore poses and shapes with rough sketches, then refine the one that captures your character best for your approval.</p></div>
+        </div>
+        <div class="step">
+          <span class="step__n">III</span>
+          <div class="step__body"><h3>Lineart &amp; Colour</h3><p>Clean lines, base colours and a palette built around light — purples, glows, gradients — tuned to your character.</p></div>
+        </div>
+        <div class="step">
+          <span class="step__n">IV</span>
+          <div class="step__body"><h3>Fur, Light &amp; Magic</h3><p>The rendering stage: hand-painted fur, hair strands, rim lighting, sparkles and atmosphere. This is where it comes alive.</p></div>
+        </div>
+        <div class="step">
+          <span class="step__n">V</span>
+          <div class="step__body"><h3>Delivery</h3><p>You receive high-resolution files, a web-sized version and (for refs &amp; VTubers) every layer and extra you need.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="love section">
+      <div class="section__head">
+        <span class="section__num">05</span>
+        <p class="eyebrow"><span class="line"></span>Kind words</p>
+      </div>
+      <div class="love__slider" id="loveSlider">
+        <blockquote class="love__item is-active">
+          <p>“She turned my messy wolf doodle into the most beautiful fursona I've ever seen. The fur literally glows.”</p>
+          <cite>— Commission client · Fursona ref</cite>
+        </blockquote>
+        <blockquote class="love__item">
+          <p>“My VTuber debut got so many compliments on the model. Every expression has so much personality.”</p>
+          <cite>— Commission client · VTuber model</cite>
+        </blockquote>
+        <blockquote class="love__item">
+          <p>“Communication was perfect, sketches came fast and the final piece was beyond what I imagined.”</p>
+          <cite>— Commission client · Anime OC</cite>
+        </blockquote>
+      </div>
+      <div class="love__dots" id="loveDots"><button class="is-active"></button><button></button><button></button></div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq section" id="faq">
+      <div class="section__head">
+        <span class="section__num">06</span>
+        <p class="eyebrow"><span class="line"></span>Good to know</p>
+      </div>
+      <h2 class="title"><span class="split-words">Questions</span> <span class="split-words grad">answered</span></h2>
+      <div class="faq__list">
+        <details class="faq__item"><summary>What's the turnaround time?<i></i></summary><div><p>Most pieces take 1–3 weeks depending on complexity and queue. VTuber models take 4–8 weeks. You get progress updates at every stage.</p></div></details>
+        <details class="faq__item"><summary>What do you draw / not draw?<i></i></summary><div><p>Anime characters, furries &amp; anthros of any species, ferals, creatures, dragons, magical girls and fantasy designs. I don't draw hateful content or anything involving real people without consent.</p></div></details>
+        <details class="faq__item"><summary>How does payment work?<i></i></summary><div><p>50% upfront to secure your slot and 50% after sketch approval, or 100% upfront for smaller pieces like emotes and headshots.</p></div></details>
+        <details class="faq__item"><summary>Can I use the art commercially?<i></i></summary><div><p>Personal use is included. Commercial use (merch, games, monetised streams) is available for an added fee — just mention it when you reach out.</p></div></details>
+        <details class="faq__item"><summary>How many revisions do I get?<i></i></summary><div><p>Two free revision rounds at sketch stage and minor colour tweaks after. Larger changes after colouring may carry a small fee.</p></div></details>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT / CTA ============ -->
+    <section class="contact" id="contact">
+      <div class="contact__ring" aria-hidden="true"></div>
+      <p class="eyebrow center"><span class="line"></span>Slots are limited</p>
+      <h2 class="contact__title">
+        <span class="split-line"><span class="split">Let's bring</span></span>
+        <span class="split-line"><span class="split grad italic">your character</span></span>
+        <span class="split-line"><span class="split">to life.</span></span>
+      </h2>
+      <p class="lead center reveal-up">Commissions are open. Send your idea and references through any of the channels below.</p>
+      <div class="contact__socials reveal-up">
+        <!-- Replace # with real profile links -->
+        <a href="#" class="social magnetic" data-cursor="Open"><span>Instagram</span></a>
+        <a href="#" class="social magnetic" data-cursor="Open"><span>X / Twitter</span></a>
+        <a href="#" class="social magnetic" data-cursor="Open"><span>Discord</span></a>
+        <a href="#" class="social magnetic" data-cursor="Open"><span>ArtStation</span></a>
+        <a href="#" class="social magnetic" data-cursor="Open"><span>Email</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__big" aria-hidden="true">Isabelle</div>
+    <div class="footer__row">
+      <span>© <span id="year"></span> Isabelle. All characters belong to their owners.</span>
+      <a href="#top" class="footer__top magnetic" data-cursor="Up">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox__close" id="lbClose" aria-label="Close">✕</button>
+    <div class="lightbox__media" id="lbMedia"></div>
+    <div class="lightbox__cap" id="lbCap"></div>
+  </div>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
