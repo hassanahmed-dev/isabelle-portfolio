@@ -30,87 +30,85 @@
       .join("");
   }
 
-  /* ---------- Particles (fireflies + petals) ---------- */
+  /* ---------- Particles (fireflies + petals) ----------
+     Glows are pre-rendered once into small sprites, so each frame is
+     only cheap drawImage calls (no per-frame shadowBlur). */
   const cvs = $("#particles");
   const ctx = cvs.getContext("2d");
-  let W, H, DPR, parts = [];
+  let W, H, DPR, parts = [], running = true;
   const mouse = { x: -999, y: -999 };
-  const COLORS = ["#e9d5ff", "#c084fc", "#f0abfc", "#a855f7", "#fae8ff"];
+  const COLORS = ["#e9d5ff", "#c084fc", "#f0abfc", "#a855f7"];
+  const S = 32; // sprite size
+  const sprite = (c, petal) => {
+    const o = document.createElement("canvas");
+    o.width = o.height = S;
+    const g = o.getContext("2d");
+    const rg = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+    rg.addColorStop(0, c); rg.addColorStop(petal ? 0.35 : 0.18, c); rg.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = rg;
+    if (petal) { g.translate(S / 2, S / 2); g.scale(1, 0.45); g.beginPath(); g.arc(0, 0, S / 2, 0, Math.PI * 2); g.fill(); }
+    else g.fillRect(0, 0, S, S);
+    return o;
+  };
+  const DOTS = COLORS.map((c) => sprite(c, false));
+  const PETALS = COLORS.map((c) => sprite(c, true));
 
   function resize() {
-    DPR = Math.min(devicePixelRatio || 1, 2);
+    DPR = Math.min(devicePixelRatio || 1, 1.5);
     W = cvs.width = innerWidth * DPR;
     H = cvs.height = innerHeight * DPR;
     cvs.style.width = innerWidth + "px";
     cvs.style.height = innerHeight + "px";
-    const n = Math.round(Math.min(110, (innerWidth * innerHeight) / 14000));
+    const n = Math.round(Math.min(fine ? 60 : 28, (innerWidth * innerHeight) / 20000));
     parts = Array.from({ length: n }, () => makeP(true));
   }
   function makeP(rand) {
-    const petal = Math.random() < 0.22;
+    const petal = Math.random() < 0.25, ci = (Math.random() * COLORS.length) | 0;
     return {
       x: Math.random() * W,
       y: rand ? Math.random() * H : H + 20 * DPR,
-      r: (petal ? 3 + Math.random() * 4 : 0.6 + Math.random() * 1.8) * DPR,
+      r: (petal ? 10 + Math.random() * 10 : 6 + Math.random() * 8) * DPR,
       vx: (Math.random() - 0.5) * 0.25 * DPR,
       vy: -(0.15 + Math.random() * 0.45) * DPR,
       a: Math.random() * Math.PI * 2,
       va: (Math.random() - 0.5) * 0.02,
       tw: Math.random() * Math.PI * 2,
-      c: COLORS[(Math.random() * COLORS.length) | 0],
+      img: petal ? PETALS[ci] : DOTS[ci],
       petal,
     };
   }
-  function drawPetal(p, alpha) {
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.rotate(p.a);
-    ctx.globalAlpha = alpha * 0.8;
-    ctx.fillStyle = p.c;
-    ctx.shadowColor = p.c;
-    ctx.shadowBlur = 12 * DPR;
-    for (let i = 0; i < 2; i++) {
-      ctx.rotate(Math.PI);
-      ctx.beginPath();
-      ctx.ellipse(p.r * 0.8, 0, p.r, p.r * 0.45, 0.4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
-  }
   function tick() {
+    if (!running) return;
     ctx.clearRect(0, 0, W, H);
-    const mx = mouse.x * DPR, my = mouse.y * DPR;
+    const mx = mouse.x * DPR, my = mouse.y * DPR, R = 140 * DPR;
     for (const p of parts) {
       p.tw += 0.03;
       p.a += p.va;
       p.x += p.vx + Math.sin(p.tw * 0.5) * 0.15 * DPR;
       p.y += p.vy;
-      // gentle repel from cursor
-      const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy, R = 140 * DPR;
+      const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
       if (d2 < R * R) {
         const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 2.2;
-        p.x += (dx / d) * f;
-        p.y += (dy / d) * f;
+        p.x += (dx / d) * f; p.y += (dy / d) * f;
       }
       if (p.y < -30 * DPR || p.x < -30 * DPR || p.x > W + 30 * DPR) Object.assign(p, makeP(false));
-      const alpha = 0.45 + Math.sin(p.tw) * 0.35;
-      if (p.petal) drawPetal(p, alpha);
-      else {
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = p.c;
-        ctx.shadowColor = p.c;
-        ctx.shadowBlur = 10 * DPR;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      ctx.globalAlpha = 0.45 + Math.sin(p.tw) * 0.35;
+      if (p.petal) {
+        ctx.setTransform(Math.cos(p.a), Math.sin(p.a), -Math.sin(p.a), Math.cos(p.a), p.x, p.y);
+        ctx.drawImage(p.img, -p.r / 2, -p.r / 2, p.r, p.r);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+      } else ctx.drawImage(p.img, p.x - p.r / 2, p.y - p.r / 2, p.r, p.r);
     }
     ctx.globalAlpha = 1;
-    ctx.shadowBlur = 0;
     requestAnimationFrame(tick);
   }
   resize();
-  addEventListener("resize", resize);
+  let rT;
+  addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(resize, 150); });
+  document.addEventListener("visibilitychange", () => {
+    running = !document.hidden;
+    if (running && !reduce) requestAnimationFrame(tick);
+  });
   if (!reduce) requestAnimationFrame(tick);
 
   /* ---------- Cursor ---------- */
@@ -279,14 +277,14 @@
 
   gsap.timeline()
     .to(counter, {
-      v: 100, duration: reduce ? 0.2 : 2.2, ease: "power2.inOut",
+      v: 100, duration: reduce ? 0.2 : 0.9, ease: "power2.out",
       onUpdate: () => (countEl.textContent = Math.round(counter.v)),
     })
-    .to(".loader__sigil, .loader__count", { opacity: 0, scale: 0.85, duration: 0.5, ease: "power2.in" })
-    .to(".loader__curtain", { scaleY: 1, duration: 0.6, ease: "power4.inOut" }, "<0.1")
+    .to(".loader__sigil, .loader__count", { opacity: 0, scale: 0.85, duration: 0.3, ease: "power2.in" })
+    .to(".loader__curtain", { scaleY: 1, duration: 0.4, ease: "power4.inOut" }, "<0.05")
     .set(".loader", { background: "transparent" })
-    .to(".loader__curtain--top", { yPercent: -100, duration: 0.9, ease: "power4.inOut" })
-    .to(".loader__curtain--bot", { yPercent: 100, duration: 0.9, ease: "power4.inOut" }, "<")
+    .to(".loader__curtain--top", { yPercent: -100, duration: 0.7, ease: "power4.inOut" })
+    .to(".loader__curtain--bot", { yPercent: 100, duration: 0.7, ease: "power4.inOut" }, "<")
     .add(() => intro.play(), "<0.2")
     .add(() => { $("#loader").remove(); document.body.classList.remove("is-loading"); ScrollTrigger.refresh(); });
 
@@ -413,5 +411,9 @@
   // triggers were created out of page order (pinned gallery sits mid-page) — sort so pin spacing is accounted for
   ScrollTrigger.sort();
   ScrollTrigger.refresh();
-  addEventListener("load", () => ScrollTrigger.refresh());
+  addEventListener("load", () => {
+    ScrollTrigger.refresh();
+    const warm = () => $$("img[loading=lazy]").forEach((i) => (i.loading = "eager"));
+    "requestIdleCallback" in window ? requestIdleCallback(warm, { timeout: 2000 }) : setTimeout(warm, 1200);
+  });
 })();

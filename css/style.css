@@ -54,9 +54,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- Ambient ---------- */
 #particles { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
 .grain {
-  position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .06;
+  position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 1s steps(6) infinite;
 }
 @keyframes grain {
   0%, 100% { transform: translate(0, 0); }
@@ -66,7 +65,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   80% { transform: translate(3%, 3%); }
 }
 .aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.aurora__blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .45; mix-blend-mode: screen; }
+.aurora__blob { position: absolute; border-radius: 50%; opacity: .5; will-change: transform; }
 .a1 { width: 55vw; height: 55vw; left: -15vw; top: -10vw; background: radial-gradient(circle, #6d28d9, transparent 65%); animation: drift1 22s ease-in-out infinite alternate; }
 .a2 { width: 45vw; height: 45vw; right: -10vw; top: 30vh; background: radial-gradient(circle, #a21caf, transparent 65%); opacity: .3; animation: drift2 26s ease-in-out infinite alternate; }
 .a3 { width: 50vw; height: 50vw; left: 25vw; bottom: -25vw; background: radial-gradient(circle, #4c1d95, transparent 65%); animation: drift1 30s ease-in-out infinite alternate-reverse; }
@@ -152,7 +151,7 @@ main, .footer, .nav { position: relative; z-index: 2; }
 .btn--primary::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(120deg, #e9d5ff, #f0abfc); transform: translateY(101%); border-radius: inherit; transition: transform .5s var(--ease); }
 .btn--primary:hover { color: var(--deep); box-shadow: 0 14px 60px -10px rgba(240, 171, 252, .9); }
 .btn--primary:hover::before { transform: translateY(0); }
-.btn--ghost { border: 1px solid var(--line); color: var(--ink); background: rgba(139, 92, 246, .06); backdrop-filter: blur(8px); }
+.btn--ghost { border: 1px solid var(--line); color: var(--ink); background: rgba(139, 92, 246, .08); }
 .btn--ghost:hover { border-color: var(--orchid); box-shadow: 0 0 30px -6px rgba(192, 132, 252, .6); }
 .pulse { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 0 rgba(74, 222, 128, .7); animation: pulse 2s infinite; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); } 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); } }
@@ -201,7 +200,7 @@ main, .footer, .nav { position: relative; z-index: 2; }
 .hero__placeholder-note { position: absolute; top: 48%; font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(233, 213, 255, .45); }
 .hero__shine { position: absolute; inset: 0; z-index: 4; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .12) 45%, transparent 60%); transform: translateX(-100%); animation: shine 6s ease-in-out infinite 3s; pointer-events: none; }
 @keyframes shine { 0%, 60% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
-.hero__tag { position: absolute; z-index: 5; padding: .6rem 1rem; border-radius: 100px; font-size: .8rem; color: var(--muted); background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(12px); white-space: nowrap; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .6); }
+.hero__tag { position: absolute; z-index: 5; padding: .6rem 1rem; border-radius: 100px; font-size: .8rem; color: var(--muted); background: rgba(24, 12, 42, .85); border: 1px solid var(--line); white-space: nowrap; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .6); }
 .hero__tag b { color: var(--pink); font-weight: 500; }
 .hero__tag--1 { top: 14%; left: -12%; }
 .hero__tag--2 { top: 48%; right: -14%; animation-delay: -2s !important; }
@@ -314,7 +313,7 @@ main, .footer, .nav { position: relative; z-index: 2; }
 .step { position: relative; display: grid; grid-template-columns: 74px 1fr; gap: 2rem; padding: 2rem 0; align-items: start; }
 .step__n { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-display); font-size: 1.2rem; color: var(--lilac); background: var(--bg-2); border: 1px solid var(--line); position: relative; z-index: 2; transition: background .5s, box-shadow .5s, color .5s; }
 .step.is-active .step__n { background: linear-gradient(140deg, #7c3aed, #c026d3); color: #fff; box-shadow: 0 0 40px -4px rgba(192, 38, 211, .8); border-color: transparent; }
-.step__body { padding: 1.6rem 1.8rem; border-radius: 20px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(10px); }
+.step__body { padding: 1.6rem 1.8rem; border-radius: 20px; background: rgba(24, 12, 42, .85); border: 1px solid var(--line); }
 .step__body h3 { font-family: var(--f-serif); font-weight: 600; font-size: 1.6rem; margin-bottom: .4rem; }
 .step__body p { color: var(--muted); }
 
@@ -351,7 +350,7 @@ main, .footer, .nav { position: relative; z-index: 2; }
 .contact__title { position: relative; font-family: var(--f-display); font-weight: 400; font-size: clamp(2.6rem, 7.5vw, 7rem); line-height: 1.02; margin: 1.6rem 0 2rem; }
 .contact .lead { position: relative; }
 .contact__socials { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 3rem; }
-.social { padding: 1rem 1.7rem; border-radius: 100px; border: 1px solid var(--line); background: rgba(24, 12, 42, .6); backdrop-filter: blur(10px); font-size: .95rem; letter-spacing: .04em; transition: all .4s var(--ease); }
+.social { padding: 1rem 1.7rem; border-radius: 100px; border: 1px solid var(--line); background: rgba(24, 12, 42, .8); font-size: .95rem; letter-spacing: .04em; transition: all .4s var(--ease); }
 .social:hover { border-color: var(--orchid); color: #fff; background: linear-gradient(120deg, rgba(124, 58, 237, .6), rgba(192, 38, 211, .5)); box-shadow: 0 10px 40px -10px rgba(192, 38, 211, .8); }
 
 /* ---------- Footer ---------- */
